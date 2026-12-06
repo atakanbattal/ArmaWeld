@@ -2311,5 +2311,104 @@
     "it": "Guida acquisti · Processo",
     "nl": "Inkoopgids · Proces",
     "no": "Innkjøpsguide · Prosess"
+  },
+  "Malzeme · Tasarım": {
+    "en": "Materials · Design",
+    "de": "Werkstoffe · Konstruktion",
+    "es": "Materiales · Diseño",
+    "fr": "Matériaux · Conception",
+    "it": "Materiali · Progettazione",
+    "nl": "Materialen · Ontwerp",
+    "no": "Materialer · Konstruksjon"
+  },
+  "Tedarik Rehberi · Fiyat": {
+    "en": "Sourcing Guide · Pricing",
+    "de": "Einkaufsleitfaden · Preis",
+    "es": "Guía de compras · Precio",
+    "fr": "Guide achats · Prix",
+    "it": "Guida acquisti · Prezzo",
+    "nl": "Inkoopgids · Prijs",
+    "no": "Innkjøpsguide · Pris"
+  },
+  "Tedarik Rehberi · Denetim": {
+    "en": "Sourcing Guide · Audit",
+    "de": "Einkaufsleitfaden · Audit",
+    "es": "Guía de compras · Auditoría",
+    "fr": "Guide achats · Audit",
+    "it": "Guida acquisti · Audit",
+    "nl": "Inkoopgids · Audit",
+    "no": "Innkjøpsguide · Revisjon"
+  },
+  "Tedarik Rehberi · Lojistik": {
+    "en": "Sourcing Guide · Logistics",
+    "de": "Einkaufsleitfaden · Logistik",
+    "es": "Guía de compras · Logística",
+    "fr": "Guide achats · Logistique",
+    "it": "Guida acquisti · Logistica",
+    "nl": "Inkoopgids · Logistiek",
+    "no": "Innkjøpsguide · Logistikk"
+  },
+  "CNC Plazma": {
+    "en": "CNC plasma",
+    "de": "CNC-Plasma",
+    "es": "Plasma CNC",
+    "fr": "Plasma CNC",
+    "it": "Plasma CNC",
+    "nl": "CNC-plasma",
+    "no": "CNC-plasma"
+  },
+  "Lazer Kesim": {
+    "en": "Laser cutting",
+    "de": "Laserschneiden",
+    "es": "Corte láser",
+    "fr": "Découpe laser",
+    "it": "Taglio laser",
+    "nl": "Lasersnijden",
+    "no": "Laserskjæring"
+  },
+  "Giyotin": {
+    "en": "Guillotine shear",
+    "de": "Tafelschere",
+    "es": "Cizalla",
+    "fr": "Cisaille",
+    "it": "Cesoia",
+    "nl": "Knipschaar",
+    "no": "Platesaks"
+  },
+  "İş Ortaklarıyla Yönetilir": {
+    "en": "Managed via partners",
+    "de": "Über Partner koordiniert",
+    "es": "Gestionado con socios",
+    "fr": "Coordonné avec partenaires",
+    "it": "Gestito con partner",
+    "nl": "Via partners beheerd",
+    "no": "Styrt via partnere"
+  },
+  "Abkant Büküm": {
+    "en": "Press brake bending",
+    "de": "Abkanten",
+    "es": "Plegado",
+    "fr": "Pliage",
+    "it": "Piegatura",
+    "nl": "Kanten",
+    "no": "Kantbøying"
+  },
+  "Silindir": {
+    "en": "Plate rolling",
+    "de": "Rundbiegen",
+    "es": "Curvado",
+    "fr": "Roulage",
+    "it": "Calandratura",
+    "nl": "Walsen",
+    "no": "Valsing"
+  },
+  "Tork Kaydı": {
+    "en": "Torque records",
+    "de": "Drehmomentprotokoll",
+    "es": "Registro de par",
+    "fr": "Relevé de couple",
+    "it": "Registro coppie",
+    "nl": "Koppelregistratie",
+    "no": "Momentlogg"
   }
 }
