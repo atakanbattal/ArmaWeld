@@ -281,6 +281,32 @@
   .reveal[data-d="1"] { transition-delay: .12s; }
   .reveal[data-d="2"] { transition-delay: .24s; }
   .reveal[data-d="3"] { transition-delay: .36s; }
+  /* Atölye galerisi (2026-12-12) */
+  .gal { padding: 96px 0; background: var(--ink-0); border-top: 1px solid var(--ink-4); }
+  .gal-lede { max-width: 760px; color: var(--steel-2); font-size: 16px; line-height: 1.6; margin: 8px 0 28px; }
+  .gal-filters { margin-bottom: 28px; }
+  .gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; grid-auto-flow: dense; gap: 10px; }
+  .gal-item { position: relative; margin: 0; overflow: hidden; background: var(--ink-1); border: 1px solid var(--ink-4); }
+  .gal-item.gal-tall { grid-row: span 2; }
+  .gal-item.gal-wide { grid-column: span 2; }
+  .gal-item.gal-hide { display: none; }
+  .gal-item a, .gal-item picture { display: block; width: 100%; height: 100%; }
+  .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+  .gal-item:hover img { transform: scale(1.04); }
+  .gal-item figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 12px; font-size: 13px; color: var(--bone); background: linear-gradient(transparent, rgba(0,0,0,.78)); pointer-events: none; }
+  .gal-n { color: var(--arc-2); font-size: 11px; margin-right: 6px; }
+  .gal-cta { margin-top: 28px; font-family: var(--ff-mono); font-size: 13px; }
+  .gal-cta a { color: var(--arc-2); }
+  .gal-lb { position: fixed; inset: 0; z-index: 9999; background: rgba(5,6,8,.94); display: flex; align-items: center; justify-content: center; }
+  .gal-lb[hidden] { display: none; }
+  .gal-lb img { max-width: 92vw; max-height: 82vh; object-fit: contain; }
+  .gal-lb button { position: absolute; background: none; border: 0; color: var(--bone); font-size: 44px; cursor: pointer; padding: 12px 18px; line-height: 1; }
+  .gal-lb-x { top: 12px; right: 16px; }
+  .gal-lb-prev { left: 8px; top: 50%; transform: translateY(-50%); }
+  .gal-lb-next { right: 8px; top: 50%; transform: translateY(-50%); }
+  .gal-lb-cap { position: absolute; bottom: 22px; left: 0; right: 0; text-align: center; color: var(--steel-2); font-size: 14px; }
+  @media (max-width: 900px) { .gal-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; } }
+  @media (max-width: 560px) { .gal-grid { grid-template-columns: 1fr; grid-auto-rows: 240px; } .gal-item.gal-wide { grid-column: span 1; } }
 </style>
   <!-- Google tag (gtag.js) -->
   <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-ML770TF8NC"></script>
@@ -464,6 +490,149 @@
   </div>
 </div>
 
+
+<!-- Atölye galerisi: gerçek iş fotoğrafları (2026-12-12) -->
+<section class="gal" id="atolye">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow" data-i18n="gal_eyebrow">Desde el taller</div>
+        <p class="idx mono" style="margin-top:12px; color: var(--steel-1);">SHOP — FLOOR</p>
+      </div>
+      <h2 class="display h2">
+        <span data-i18n-html="gal_h2">Trabajos reales de nuestro taller. <span style="color: var(--arc-2);">Fotos tomadas en nuestra propia nave.</span></span>
+      </h2>
+    </div>
+    <p class="gal-lede" data-i18n="gal_lede">Chasis de remolque, plumas de grúa, bastidores soldados y detalles de soldadura, soldados y montados en nuestro taller de Konya. Por confidencialidad no se muestran nombres ni logotipos de clientes.</p>
+    <div class="filter-row gal-filters">
+      <button class="f-pill active" data-g="all" data-i18n="gal_f_all">Todos</button>
+      <button class="f-pill" data-g="treyler" data-i18n="gal_f_treyler">Remolque / Góndola</button>
+      <button class="f-pill" data-g="vinc" data-i18n="gal_f_vinc">Grúa / Pluma</button>
+      <button class="f-pill" data-g="sasi" data-i18n="gal_f_sasi">Chasis</button>
+      <button class="f-pill" data-g="cerceve" data-i18n="gal_f_cerceve">Bastidor soldado</button>
+      <button class="f-pill" data-g="detay" data-i18n="gal_f_detay">Detalle de soldadura</button>
+    </div>
+    <div class="gal-grid">
+    <figure class="gal-item gal-tall" data-cat="treyler">
+      <a href="../uploads/galeri/armaweld-01-lowbed-treyler-sasisi-kaynak-imalati.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-01-lowbed-treyler-sasisi-kaynak-imalati-800.webp 800w, ../uploads/galeri/armaweld-01-lowbed-treyler-sasisi-kaynak-imalati.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-01-lowbed-treyler-sasisi-kaynak-imalati.jpg" alt="Chasis de góndola, soldadura en curso" data-i18n-alt="gal_01" loading="lazy" decoding="async" width="1197" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">01</span> <span data-i18n="gal_01">Chasis de góndola, soldadura en curso</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-std" data-cat="treyler">
+      <a href="../uploads/galeri/armaweld-02-gooseneck-lowbed-sasi-vinc-ile-tasima.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-02-gooseneck-lowbed-sasi-vinc-ile-tasima-800.webp 800w, ../uploads/galeri/armaweld-02-gooseneck-lowbed-sasi-vinc-ile-tasima.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-02-gooseneck-lowbed-sasi-vinc-ile-tasima.jpg" alt="Chasis de góndola cuello de cisne izado con puente grúa" data-i18n-alt="gal_02" loading="lazy" decoding="async" width="1600" height="903"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">02</span> <span data-i18n="gal_02">Chasis de góndola cuello de cisne izado con puente grúa</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-tall" data-cat="treyler">
+      <a href="../uploads/galeri/armaweld-03-lowbed-treyler-sasisi-on-gorunus.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-03-lowbed-treyler-sasisi-on-gorunus-800.webp 800w, ../uploads/galeri/armaweld-03-lowbed-treyler-sasisi-on-gorunus.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-03-lowbed-treyler-sasisi-on-gorunus.jpg" alt="Chasis de góndola, vista frontal" data-i18n-alt="gal_03" loading="lazy" decoding="async" width="1197" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">03</span> <span data-i18n="gal_03">Chasis de góndola, vista frontal</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="treyler">
+      <a href="../uploads/galeri/armaweld-04-lowbed-sasi-atolye-genel.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-04-lowbed-sasi-atolye-genel-800.webp 800w, ../uploads/galeri/armaweld-04-lowbed-sasi-atolye-genel.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-04-lowbed-sasi-atolye-genel.jpg" alt="Chasis de góndola completo en el taller" data-i18n-alt="gal_04" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">04</span> <span data-i18n="gal_04">Chasis de góndola completo en el taller</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="treyler">
+      <a href="../uploads/galeri/armaweld-05-treyler-sasisi-kutu-ust-yapi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-05-treyler-sasisi-kutu-ust-yapi-800.webp 800w, ../uploads/galeri/armaweld-05-treyler-sasisi-kutu-ust-yapi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-05-treyler-sasisi-kutu-ust-yapi.jpg" alt="Chasis de remolque con superestructura de caja" data-i18n-alt="gal_05" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">05</span> <span data-i18n="gal_05">Chasis de remolque con superestructura de caja</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="treyler">
+      <a href="../uploads/galeri/armaweld-06-platform-sasisi-baklavali-sac-taban.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-06-platform-sasisi-baklavali-sac-taban-800.webp 800w, ../uploads/galeri/armaweld-06-platform-sasisi-baklavali-sac-taban.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-06-platform-sasisi-baklavali-sac-taban.jpg" alt="Chasis plataforma con piso de chapa estriada" data-i18n-alt="gal_06" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">06</span> <span data-i18n="gal_06">Chasis plataforma con piso de chapa estriada</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="vinc">
+      <a href="../uploads/galeri/armaweld-07-vinc-bom-kutu-kesit-boyali.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-07-vinc-bom-kutu-kesit-boyali-800.webp 800w, ../uploads/galeri/armaweld-07-vinc-bom-kutu-kesit-boyali.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-07-vinc-bom-kutu-kesit-boyali.jpg" alt="Sección cajón de pluma de grúa tras la pintura" data-i18n-alt="gal_07" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">07</span> <span data-i18n="gal_07">Sección cajón de pluma de grúa tras la pintura</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-tall" data-cat="vinc">
+      <a href="../uploads/galeri/armaweld-08-vinc-kol-gruplari-boya-sonrasi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-08-vinc-kol-gruplari-boya-sonrasi-800.webp 800w, ../uploads/galeri/armaweld-08-vinc-kol-gruplari-boya-sonrasi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-08-vinc-kol-gruplari-boya-sonrasi.jpg" alt="Conjuntos de brazos de grúa tras la pintura" data-i18n-alt="gal_08" loading="lazy" decoding="async" width="1197" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">08</span> <span data-i18n="gal_08">Conjuntos de brazos de grúa tras la pintura</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-tall" data-cat="detay">
+      <a href="../uploads/galeri/armaweld-09-bom-kose-birlesimi-kaynak-dikisi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-09-bom-kose-birlesimi-kaynak-dikisi-800.webp 800w, ../uploads/galeri/armaweld-09-bom-kose-birlesimi-kaynak-dikisi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-09-bom-kose-birlesimi-kaynak-dikisi.jpg" alt="Unión de esquina de la pluma, cordón de soldadura" data-i18n-alt="gal_09" loading="lazy" decoding="async" width="1200" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">09</span> <span data-i18n="gal_09">Unión de esquina de la pluma, cordón de soldadura</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-tall" data-cat="detay">
+      <a href="../uploads/galeri/armaweld-10-bom-baglanti-plakasi-kaynak-dikisi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-10-bom-baglanti-plakasi-kaynak-dikisi-800.webp 800w, ../uploads/galeri/armaweld-10-bom-baglanti-plakasi-kaynak-dikisi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-10-bom-baglanti-plakasi-kaynak-dikisi.jpg" alt="Placa de conexión de la pluma, cordón de soldadura" data-i18n-alt="gal_10" loading="lazy" decoding="async" width="1197" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">10</span> <span data-i18n="gal_10">Placa de conexión de la pluma, cordón de soldadura</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-tall" data-cat="detay">
+      <a href="../uploads/galeri/armaweld-11-pim-yuvasi-gobek-kaynagi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-11-pim-yuvasi-gobek-kaynagi-800.webp 800w, ../uploads/galeri/armaweld-11-pim-yuvasi-gobek-kaynagi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-11-pim-yuvasi-gobek-kaynagi.jpg" alt="Soldadura del cubo del pasador" data-i18n-alt="gal_11" loading="lazy" decoding="async" width="1197" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">11</span> <span data-i18n="gal_11">Soldadura del cubo del pasador</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-std" data-cat="detay">
+      <a href="../uploads/galeri/armaweld-12-kavisli-plaka-kaynak-dikisi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-12-kavisli-plaka-kaynak-dikisi-800.webp 800w, ../uploads/galeri/armaweld-12-kavisli-plaka-kaynak-dikisi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-12-kavisli-plaka-kaynak-dikisi.jpg" alt="Cordón de soldadura en chapa curvada" data-i18n-alt="gal_12" loading="lazy" decoding="async" width="1600" height="1197"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">12</span> <span data-i18n="gal_12">Cordón de soldadura en chapa curvada</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="detay">
+      <a href="../uploads/galeri/armaweld-13-braket-plaka-kaynak-detayi.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-13-braket-plaka-kaynak-detayi-800.webp 800w, ../uploads/galeri/armaweld-13-braket-plaka-kaynak-detayi.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-13-braket-plaka-kaynak-detayi.jpg" alt="Detalle de soldadura de soporte a placa base" data-i18n-alt="gal_13" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">13</span> <span data-i18n="gal_13">Detalle de soldadura de soporte a placa base</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-tall" data-cat="sasi">
+      <a href="../uploads/galeri/armaweld-14-kamyon-sasisi-ana-kiris-imalati.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-14-kamyon-sasisi-ana-kiris-imalati-800.webp 800w, ../uploads/galeri/armaweld-14-kamyon-sasisi-ana-kiris-imalati.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-14-kamyon-sasisi-ana-kiris-imalati.jpg" alt="Fabricación de larguero de chasis de camión" data-i18n-alt="gal_14" loading="lazy" decoding="async" width="1197" height="1600"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">14</span> <span data-i18n="gal_14">Fabricación de larguero de chasis de camión</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="sasi">
+      <a href="../uploads/galeri/armaweld-15-uzun-sasi-montaj-braketleri.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-15-uzun-sasi-montaj-braketleri-800.webp 800w, ../uploads/galeri/armaweld-15-uzun-sasi-montaj-braketleri.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-15-uzun-sasi-montaj-braketleri.jpg" alt="Chasis largo con soportes de montaje" data-i18n-alt="gal_15" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">15</span> <span data-i18n="gal_15">Chasis largo con soportes de montaje</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-wide" data-cat="sasi">
+      <a href="../uploads/galeri/armaweld-16-sasi-yan-kirisi-ve-braketler.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-16-sasi-yan-kirisi-ve-braketler-800.webp 800w, ../uploads/galeri/armaweld-16-sasi-yan-kirisi-ve-braketler.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-16-sasi-yan-kirisi-ve-braketler.jpg" alt="Larguero lateral y soportes del chasis" data-i18n-alt="gal_16" loading="lazy" decoding="async" width="1600" height="681"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">16</span> <span data-i18n="gal_16">Larguero lateral y soportes del chasis</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-std" data-cat="cerceve">
+      <a href="../uploads/galeri/armaweld-17-buyuk-kaynakli-celik-cerceve.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-17-buyuk-kaynakli-celik-cerceve-800.webp 800w, ../uploads/galeri/armaweld-17-buyuk-kaynakli-celik-cerceve.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-17-buyuk-kaynakli-celik-cerceve.jpg" alt="Gran bastidor de acero soldado" data-i18n-alt="gal_17" loading="lazy" decoding="async" width="1600" height="1197"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">17</span> <span data-i18n="gal_17">Gran bastidor de acero soldado</span></figcaption>
+    </figure>
+    <figure class="gal-item gal-std" data-cat="cerceve">
+      <a href="../uploads/galeri/armaweld-18-buyuk-cerceve-kaynak-montaj.webp" class="gal-link">
+        <picture><source srcset="../uploads/galeri/armaweld-18-buyuk-cerceve-kaynak-montaj-800.webp 800w, ../uploads/galeri/armaweld-18-buyuk-cerceve-kaynak-montaj.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 900px) 50vw, 33vw" type="image/webp"><img src="../uploads/galeri/armaweld-18-buyuk-cerceve-kaynak-montaj.jpg" alt="Gran bastidor, soldadura y montaje" data-i18n-alt="gal_18" loading="lazy" decoding="async" width="1600" height="900"></picture>
+      </a>
+      <figcaption><span class="gal-n mono">18</span> <span data-i18n="gal_18">Gran bastidor, soldadura y montaje</span></figcaption>
+    </figure>
+    </div>
+    <p class="gal-cta"><a href="iletisim.html" data-i18n="gal_cta">Envíe su plano y revisaremos un trabajo similar en 48 horas →</a></p>
+  </div>
+  <div class="gal-lb" hidden="">
+    <button class="gal-lb-x" aria-label="Cerrar" data-i18n-aria="gal_close">×</button>
+    <button class="gal-lb-prev" aria-label="‹">‹</button>
+    <img alt="">
+    <button class="gal-lb-next" aria-label="›">›</button>
+    <div class="gal-lb-cap"></div>
+  </div>
+</section>
+
 <!-- Testimonials -->
 <section class="testim">
   <div class="container">
@@ -553,6 +722,30 @@
     </div>
   </div>
 </section>
+<script>
+(function(){
+  var sec=document.getElementById('atolye'); if(!sec) return;
+  var items=[].slice.call(sec.querySelectorAll('.gal-item'));
+  var pills=[].slice.call(sec.querySelectorAll('.gal-filters .f-pill'));
+  pills.forEach(function(b){ b.addEventListener('click',function(){
+    pills.forEach(function(x){x.classList.remove('active')}); b.classList.add('active');
+    var g=b.getAttribute('data-g');
+    items.forEach(function(it){ it.classList.toggle('gal-hide', g!=='all' && it.getAttribute('data-cat')!==g); });
+  }); });
+  var lb=sec.querySelector('.gal-lb'), img=lb.querySelector('img'), cap=lb.querySelector('.gal-lb-cap'), cur=0;
+  function vis(){ return items.filter(function(it){return !it.classList.contains('gal-hide')}); }
+  function show(i){ var v=vis(); if(!v.length) return; cur=(i+v.length)%v.length; var it=v[cur];
+    img.src=it.querySelector('a').getAttribute('href'); var c=it.querySelector('figcaption [data-i18n]');
+    img.alt=cap.textContent=c?c.textContent:''; lb.hidden=false; document.body.style.overflow='hidden'; }
+  function close(){ lb.hidden=true; img.removeAttribute('src'); document.body.style.overflow=''; }
+  items.forEach(function(it){ it.querySelector('a').addEventListener('click',function(e){ e.preventDefault(); show(vis().indexOf(it)); }); });
+  lb.querySelector('.gal-lb-x').addEventListener('click',close);
+  lb.querySelector('.gal-lb-prev').addEventListener('click',function(e){e.stopPropagation();show(cur-1)});
+  lb.querySelector('.gal-lb-next').addEventListener('click',function(e){e.stopPropagation();show(cur+1)});
+  lb.addEventListener('click',function(e){ if(e.target===lb) close(); });
+  document.addEventListener('keydown',function(e){ if(lb.hidden) return; if(e.key==='Escape') close(); if(e.key==='ArrowLeft') show(cur-1); if(e.key==='ArrowRight') show(cur+1); });
+})();
+</script>
 <script src="../assets/lang/tr.js?v=20261211"></script>
 <script src="../assets/i18n.js?v=20261211"></script>
 <script src="../assets/chrome.js?v=20261120"></script>
