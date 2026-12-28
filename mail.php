@@ -145,25 +145,35 @@ $htmlBody = '<!doctype html>
 </html>';
 
 // ── SMTP Ayarları (config/mail.config.php — git dışı) ─────────
+// Ayar dosyası yoksa ya da eksikse sunucunun kendi posta servisi (mail()) kullanılır:
+// yayın sırasında dosya silinse bile teklif talebi kaybolmasın.
 $configPath = __DIR__ . '/config/mail.config.php';
-if (!file_exists($configPath)) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Mail yapilandirmasi eksik']);
-    exit;
-}
-$cfg = require $configPath;
-$SMTP_HOST = $cfg['smtp_host'] ?? 'smtp.hostinger.com';
-$SMTP_PORT = (int)($cfg['smtp_port'] ?? 465);
+$cfg = file_exists($configPath) ? require $configPath : [];
+if (!is_array($cfg)) $cfg = [];
 $SMTP_USER = $cfg['smtp_user'] ?? '';
 $SMTP_PASS = $cfg['smtp_pass'] ?? '';
-$MAIL_FROM = $cfg['mail_from'] ?? $SMTP_USER;
-$MAIL_TO   = $cfg['mail_to'] ?? $SMTP_USER;
+$USE_SMTP  = $SMTP_USER && $SMTP_PASS && $SMTP_PASS !== 'BURAYA_SIFRE';
+$MAIL_FROM = $cfg['mail_from'] ?? ($SMTP_USER ?: 'info@armaweld.com');
+$MAIL_TO   = $cfg['mail_to'] ?? ($SMTP_USER ?: 'info@armaweld.com');
 
-if (!$SMTP_USER || !$SMTP_PASS || $SMTP_PASS === 'BURAYA_SIFRE') {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'SMTP kimlik bilgileri yapilandirilmamis']);
-    exit;
-}
+$yeniMail = function () use ($cfg, $USE_SMTP, $SMTP_USER, $SMTP_PASS, $MAIL_FROM) {
+    $m = new PHPMailer(true);
+    if ($USE_SMTP) {
+        $m->isSMTP();
+        $m->Host = $cfg['smtp_host'] ?? 'smtp.hostinger.com';
+        $m->SMTPAuth = true;
+        $m->Username = $SMTP_USER;
+        $m->Password = $SMTP_PASS;
+        $m->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;  // SSL port 465
+        $m->Port = (int)($cfg['smtp_port'] ?? 465);
+    } else {
+        $m->isMail();
+        $m->Sender = $MAIL_FROM;
+    }
+    $m->CharSet = 'UTF-8';
+    $m->setFrom($MAIL_FROM, 'ArmaWeld');
+    return $m;
+};
 
 // ── Müşteriye giden otomatik onay metinleri (sayfa dili) ─────
 $AUTO = [
@@ -183,20 +193,7 @@ $compVal = $form['company'] ?? '';
 $replyTo = filter_var($form['email'] ?? '', FILTER_VALIDATE_EMAIL) ? $form['email'] : '';
 
 try {
-    $mail = new PHPMailer(true);
-
-    // SMTP
-    $mail->isSMTP();
-    $mail->Host = $SMTP_HOST;
-    $mail->SMTPAuth = true;
-    $mail->Username = $SMTP_USER;
-    $mail->Password = $SMTP_PASS;
-    $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;  // SSL port 465
-    $mail->Port = $SMTP_PORT;
-    $mail->CharSet = 'UTF-8';
-
-    // Gönderen / alıcı
-    $mail->setFrom($MAIL_FROM, 'ArmaWeld');
+    $mail = $yeniMail();
     $mail->addAddress($MAIL_TO);
     if ($replyTo)
         $mail->addReplyTo($replyTo);
@@ -222,16 +219,7 @@ try {
 
     // Otomatik onay e-postası (müşteriye)
     if ($replyTo) {
-      $auto = new PHPMailer(true);
-      $auto->isSMTP();
-      $auto->Host = $SMTP_HOST;
-      $auto->SMTPAuth = true;
-      $auto->Username = $SMTP_USER;
-      $auto->Password = $SMTP_PASS;
-      $auto->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
-      $auto->Port = $SMTP_PORT;
-      $auto->CharSet = 'UTF-8';
-      $auto->setFrom($MAIL_FROM, 'ArmaWeld');
+      $auto = $yeniMail();
       $auto->addAddress($replyTo, $nameVal);
       $t = $AUTO[$lang] ?? $AUTO['en'];
       $auto->Subject = 'ArmaWeld: ' . $t['subject'];
@@ -251,5 +239,5 @@ try {
 
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => $mail->ErrorInfo]);
+    echo json_encode(['success' => false, 'message' => isset($mail) ? $mail->ErrorInfo : 'Mail hazirlanamadi']);
 }
