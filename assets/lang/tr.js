@@ -471,7 +471,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.tr={
   contact_step4: 'Çizim / Dosya yükleme',
   contact_step5: 'Onaylar',
   contact_dz_ttl: 'Dosyaları sürükleyin veya tıklayıp seçin',
-  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 50 MB',
+  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 4 MB',
   contact_submit_note: 'Form alındıktan sonra en geç <strong>48 saat</strong> içinde teknik değerlendirme sonucu iletilir.',
   contact_submit_btn: 'TEKLİF TALEBİNİ GÖNDER',
   contact_direct_h4: 'Direkt İletişim',

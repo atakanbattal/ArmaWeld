@@ -486,7 +486,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.it={
  "contact_deadline_lbl": "Data di consegna richiesta",
  "contact_budget_lbl": "Budget stimato",
  "contact_dz_ttl": "Trascini qui i file o clicchi per selezionarli",
- "contact_dz_sub": "PDF · DWG · DXF · STEP · IGES · ZIP · max 50 MB",
+ "contact_dz_sub": "PDF · DWG · DXF · STEP · IGES · ZIP · max 4 MB",
  "contact_submit_note": "Dopo la ricezione del modulo, il nostro ingegnere tecnico risponderà entro <strong>48 ore</strong>. Per questioni urgenti, La preghiamo di usare direttamente telefono o e-mail.",
  "contact_submit_btn": "INVIA RICHIESTA DI PREVENTIVO",
  "contact_direct_h4": "Contatto diretto",

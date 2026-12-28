@@ -486,7 +486,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.no={
  "contact_deadline_lbl": "Ønsket leveringsdato",
  "contact_budget_lbl": "Estimert budsjett",
  "contact_dz_ttl": "Dra filer hit eller klikk for å velge",
- "contact_dz_sub": "PDF · DWG · DXF · STEP · IGES · ZIP · maks 50 MB",
+ "contact_dz_sub": "PDF · DWG · DXF · STEP · IGES · ZIP · maks 4 MB",
  "contact_submit_note": "Når vi har mottatt skjemaet, svarer vår tekniske ingeniør innen <strong>48 timer</strong>. For hastesaker, bruk telefon eller e-post direkte.",
  "contact_submit_btn": "SEND TILBUDSFORESPØRSEL",
  "contact_direct_h4": "Direkte kontakt",

@@ -425,7 +425,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.en={
   contact_step4: 'Drawing / File upload',
   contact_step5: 'Consents',
   contact_dz_ttl: 'Drag files here or click to select',
-  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 50 MB',
+  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 4 MB',
   contact_submit_note: 'After receiving your form, our technical engineer will get back to you within <strong>48 hours</strong> at the latest.',
   contact_submit_btn: 'SUBMIT QUOTE REQUEST',
   contact_direct_h4: 'Direct Contact',

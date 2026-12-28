@@ -486,7 +486,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.nl={
  "contact_deadline_lbl": "Gewenste leverdatum",
  "contact_budget_lbl": "Geschat budget",
  "contact_dz_ttl": "Sleep bestanden hierheen of klik om te selecteren",
- "contact_dz_sub": "PDF · DWG · DXF · STEP · IGES · ZIP · max 50 MB",
+ "contact_dz_sub": "PDF · DWG · DXF · STEP · IGES · ZIP · max 4 MB",
  "contact_submit_note": "Nadat wij uw formulier hebben ontvangen, reageert onze technisch ingenieur binnen <strong>48 uur</strong>. Voor dringende zaken kunt u ons rechtstreeks telefonisch of per e-mail bereiken.",
  "contact_submit_btn": "OFFERTEAANVRAAG VERSTUREN",
  "contact_direct_h4": "Rechtstreeks contact",

@@ -415,7 +415,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.es={
   contact_step4: 'Subir planos / archivos',
   contact_step5: 'Consentimientos',
   contact_dz_ttl: 'Arrastra archivos aquí o haz clic para seleccionar',
-  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · máx 50 MB',
+  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · máx 4 MB',
   contact_submit_note: 'Tras recibir su formulario, nuestro ingeniero técnico le responderá en un máximo de <strong>48 horas</strong>.',
   contact_submit_btn: 'ENVIAR SOLICITUD DE COTIZACIÓN',
   contact_direct_h4: 'Contacto directo',

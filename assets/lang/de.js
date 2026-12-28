@@ -415,7 +415,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.de={
   contact_step4: 'Zeichnung / Datei hochladen',
   contact_step5: 'Einwilligungen',
   contact_dz_ttl: 'Dateien hierher ziehen oder klicken',
-  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 50 MB',
+  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 4 MB',
   contact_submit_note: 'Nach Eingang Ihres Formulars meldet sich unser Ingenieur innerhalb von <strong>48 Stunden</strong> bei Ihnen.',
   contact_submit_btn: 'ANGEBOTSANFRAGE SENDEN',
   contact_direct_h4: 'Direktkontakt',
