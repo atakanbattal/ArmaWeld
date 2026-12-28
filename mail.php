@@ -157,13 +157,14 @@ $SMTP_PASS = $cfg['smtp_pass'] ?? '';
 $USE_SMTP  = $SMTP_USER && $SMTP_PASS && $SMTP_PASS !== 'BURAYA_SIFRE';
 // mail() zarfı her zaman sunucu adresiyle çıkar. Gönderen armaweld.com yazılırsa DMARC
 // tutmaz ve talep spam klasörüne düşer; bu yüzden sunucunun kendi adresi kullanılır.
-$MAIL_FROM = $USE_SMTP ? ($cfg['mail_from'] ?? $SMTP_USER) : 'noreply@srv2231.main-hosting.eu';
 $MAIL_TO   = $cfg['mail_to'] ?? ($SMTP_USER ?: 'info@armaweld.com');
 
-$yeniMail = function () use ($cfg, $USE_SMTP, $SMTP_USER, $SMTP_PASS, $MAIL_FROM) {
+$yeniMail = function (bool $smtp) use ($cfg, $SMTP_USER, $SMTP_PASS) {
+    $from = $smtp ? ($cfg['mail_from'] ?? $SMTP_USER) : 'noreply@srv2231.main-hosting.eu';
     $m = new PHPMailer(true);
-    if ($USE_SMTP) {
+    if ($smtp) {
         $m->isSMTP();
+        $m->Timeout = 15;
         $m->Host = $cfg['smtp_host'] ?? 'smtp.hostinger.com';
         $m->SMTPAuth = true;
         $m->Username = $SMTP_USER;
@@ -172,10 +173,10 @@ $yeniMail = function () use ($cfg, $USE_SMTP, $SMTP_USER, $SMTP_PASS, $MAIL_FROM
         $m->Port = (int)($cfg['smtp_port'] ?? 465);
     } else {
         $m->isMail();
-        $m->Sender = $MAIL_FROM;
+        $m->Sender = $from;
     }
     $m->CharSet = 'UTF-8';
-    $m->setFrom($MAIL_FROM, $USE_SMTP ? 'ArmaWeld' : 'ArmaWeld site formu');
+    $m->setFrom($from, $smtp ? 'ArmaWeld' : 'ArmaWeld site formu');
     return $m;
 };
 
@@ -196,8 +197,9 @@ $nameVal = $form['name'] ?? '';
 $compVal = $form['company'] ?? '';
 $replyTo = filter_var($form['email'] ?? '', FILTER_VALIDATE_EMAIL) ? $form['email'] : '';
 
-try {
-    $mail = $yeniMail();
+// Şifre yanlışsa ya da SMTP cevap vermezse talep kaybolmasın: aynı mail sunucunun posta servisiyle gönderilir.
+$talepGonder = function (bool $smtp) use ($yeniMail, $MAIL_TO, $replyTo, $nameVal, $compVal, $htmlBody, $files) {
+    $mail = $yeniMail($smtp);
     $mail->addAddress($MAIL_TO);
     if ($replyTo)
         $mail->addReplyTo($replyTo);
@@ -220,10 +222,21 @@ try {
     }
 
     $mail->send();
+};
+
+try {
+    try {
+        $talepGonder($USE_SMTP);
+    } catch (Exception $e) {
+        if (!$USE_SMTP) throw $e;
+        error_log('mail.php SMTP hatasi, mail() deneniyor: ' . $e->getMessage());
+        $USE_SMTP = false;
+        $talepGonder(false);
+    }
 
     // Otomatik onay e-postası (müşteriye); yalnız armaweld.com adına doğrulanan SMTP ile
     if ($replyTo && $USE_SMTP) {
-      $auto = $yeniMail();
+      $auto = $yeniMail(true);
       $auto->addAddress($replyTo, $nameVal);
       $t = $AUTO[$lang] ?? $AUTO['en'];
       $auto->Subject = 'ArmaWeld: ' . $t['subject'];
@@ -243,5 +256,5 @@ try {
 
 } catch (Exception $e) {
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => isset($mail) ? $mail->ErrorInfo : 'Mail hazirlanamadi']);
+    echo json_encode(['success' => false, 'message' => $e->getMessage()]);
 }
