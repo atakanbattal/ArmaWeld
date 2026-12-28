@@ -59,6 +59,7 @@ if (!$data) {
 
 $form = $data['form'] ?? [];
 $files = $data['files'] ?? [];
+$lang = is_string($data['lang'] ?? null) ? $data['lang'] : 'tr';
 
 // Honeypot
 if (!empty($form['botcheck'])) {
@@ -80,6 +81,7 @@ $LABELS = [
     'mat' => 'Malzeme',
     'deadline' => 'Termin',
     'budget' => 'Butce',
+    'source' => 'Bizi nereden buldu',
     'desc' => 'Aciklama',
 ];
 
@@ -163,6 +165,18 @@ if (!$SMTP_USER || !$SMTP_PASS || $SMTP_PASS === 'BURAYA_SIFRE') {
     exit;
 }
 
+// ── Müşteriye giden otomatik onay metinleri (sayfa dili) ─────
+$AUTO = [
+    'tr' => ['subject' => 'Teklif talebiniz alındı', 'title' => 'Talebiniz alındı', 'hello' => 'Sayın', 'body' => 'Teklif formunuz başarıyla iletildi. Proje mühendisimiz en geç <strong>48 saat</strong> içinde size dönüş yapacaktır.'],
+    'en' => ['subject' => 'We have received your request for quotation', 'title' => 'Your request has been received', 'hello' => 'Dear', 'body' => 'Your request for quotation has reached us. Our project engineer will get back to you within <strong>48 hours</strong>.'],
+    'de' => ['subject' => 'Ihre Angebotsanfrage ist eingegangen', 'title' => 'Ihre Anfrage ist eingegangen', 'hello' => 'Guten Tag', 'body' => 'Ihre Angebotsanfrage ist bei uns eingegangen. Unser Projektingenieur meldet sich innerhalb von <strong>48 Stunden</strong> bei Ihnen.'],
+    'es' => ['subject' => 'Hemos recibido su solicitud de oferta', 'title' => 'Solicitud recibida', 'hello' => 'Hola', 'body' => 'Hemos recibido su solicitud de oferta. Nuestro ingeniero de proyectos le responderá en un plazo de <strong>48 horas</strong>.'],
+    'fr' => ['subject' => 'Nous avons bien reçu votre demande de devis', 'title' => 'Votre demande a bien été reçue', 'hello' => 'Bonjour', 'body' => 'Votre demande de devis nous est bien parvenue. Notre ingénieur projet vous répondra sous <strong>48 heures</strong>.'],
+    'it' => ['subject' => 'Abbiamo ricevuto la vostra richiesta di offerta', 'title' => 'Richiesta ricevuta', 'hello' => 'Buongiorno', 'body' => 'Abbiamo ricevuto la vostra richiesta di offerta. Il nostro ingegnere di progetto vi risponderà entro <strong>48 ore</strong>.'],
+    'nl' => ['subject' => 'Wij hebben uw offerteaanvraag ontvangen', 'title' => 'Uw aanvraag is ontvangen', 'hello' => 'Beste', 'body' => 'Wij hebben uw offerteaanvraag ontvangen. Onze projectingenieur neemt binnen <strong>48 uur</strong> contact met u op.'],
+    'no' => ['subject' => 'Vi har mottatt tilbudsforespørselen din', 'title' => 'Forespørselen er mottatt', 'hello' => 'Hei', 'body' => 'Vi har mottatt tilbudsforespørselen din. Prosjektingeniøren vår svarer innen <strong>48 timer</strong>.'],
+];
+
 // ── PHPMailer gönderimi ───────────────────────────────────────
 $nameVal = $form['name'] ?? '';
 $compVal = $form['company'] ?? '';
@@ -219,11 +233,12 @@ try {
       $auto->CharSet = 'UTF-8';
       $auto->setFrom($MAIL_FROM, 'ArmaWeld');
       $auto->addAddress($replyTo, $nameVal);
-      $auto->Subject = 'ArmaWeld — Teklif talebiniz alındı';
+      $t = $AUTO[$lang] ?? $AUTO['en'];
+      $auto->Subject = 'ArmaWeld: ' . $t['subject'];
       $autoBody = '<div style="font-family:sans-serif;max-width:560px;margin:0 auto;padding:24px;">'
-        . '<h2 style="color:#111;">Talebiniz alındı</h2>'
-        . '<p>Sayın ' . htmlspecialchars($nameVal, ENT_QUOTES, 'UTF-8') . ',</p>'
-        . '<p>Teklif formunuz başarıyla iletildi. Proje mühendisimiz en geç <strong>48 saat</strong> içinde size dönüş yapacaktır.</p>'
+        . '<h2 style="color:#111;">' . $t['title'] . '</h2>'
+        . '<p>' . $t['hello'] . ' ' . htmlspecialchars($nameVal, ENT_QUOTES, 'UTF-8') . ',</p>'
+        . '<p>' . $t['body'] . '</p>'
         . '<p style="font-size:13px;color:#666;">ArmaWeld · Fevziçakmak Mah. 10758. Sk. No: 25/H · Karatay / Konya</p>'
         . '</div>';
       $auto->isHTML(true);
