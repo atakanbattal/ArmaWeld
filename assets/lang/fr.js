@@ -415,7 +415,7 @@ window.TRANSLATIONS=window.TRANSLATIONS||{};window.TRANSLATIONS.fr={
   contact_step4: 'Téléchargement plan / fichier',
   contact_step5: 'Consentements',
   contact_dz_ttl: 'Faites glisser les fichiers ici ou cliquez pour sélectionner',
-  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 50 Mo',
+  contact_dz_sub: 'PDF · DWG · DXF · STEP · IGES · ZIP · max 4 Mo',
   contact_submit_note: 'Après réception de votre formulaire, notre ingénieur technique vous répondra dans un délai maximum de <strong>48 heures</strong>.',
   contact_submit_btn: 'ENVOYER LA DEMANDE DE DEVIS',
   contact_direct_h4: 'Contact direct',
