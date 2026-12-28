@@ -147,13 +147,17 @@ $htmlBody = '<!doctype html>
 // ── SMTP Ayarları (config/mail.config.php — git dışı) ─────────
 // Ayar dosyası yoksa ya da eksikse sunucunun kendi posta servisi (mail()) kullanılır:
 // yayın sırasında dosya silinse bile teklif talebi kaybolmasın.
-$configPath = __DIR__ . '/config/mail.config.php';
-$cfg = file_exists($configPath) ? require $configPath : [];
+// Ayar dosyası önce site klasörünün dışında aranır; oradaki dosyayı yayın silemez.
+$configPath = dirname(__DIR__) . '/mail.config.php';
+if (!is_file($configPath)) $configPath = __DIR__ . '/config/mail.config.php';
+$cfg = is_file($configPath) ? require $configPath : [];
 if (!is_array($cfg)) $cfg = [];
 $SMTP_USER = $cfg['smtp_user'] ?? '';
 $SMTP_PASS = $cfg['smtp_pass'] ?? '';
 $USE_SMTP  = $SMTP_USER && $SMTP_PASS && $SMTP_PASS !== 'BURAYA_SIFRE';
-$MAIL_FROM = $cfg['mail_from'] ?? ($SMTP_USER ?: 'info@armaweld.com');
+// mail() zarfı her zaman sunucu adresiyle çıkar. Gönderen armaweld.com yazılırsa DMARC
+// tutmaz ve talep spam klasörüne düşer; bu yüzden sunucunun kendi adresi kullanılır.
+$MAIL_FROM = $USE_SMTP ? ($cfg['mail_from'] ?? $SMTP_USER) : 'noreply@srv2231.main-hosting.eu';
 $MAIL_TO   = $cfg['mail_to'] ?? ($SMTP_USER ?: 'info@armaweld.com');
 
 $yeniMail = function () use ($cfg, $USE_SMTP, $SMTP_USER, $SMTP_PASS, $MAIL_FROM) {
@@ -171,7 +175,7 @@ $yeniMail = function () use ($cfg, $USE_SMTP, $SMTP_USER, $SMTP_PASS, $MAIL_FROM
         $m->Sender = $MAIL_FROM;
     }
     $m->CharSet = 'UTF-8';
-    $m->setFrom($MAIL_FROM, 'ArmaWeld');
+    $m->setFrom($MAIL_FROM, $USE_SMTP ? 'ArmaWeld' : 'ArmaWeld site formu');
     return $m;
 };
 
@@ -217,8 +221,8 @@ try {
 
     $mail->send();
 
-    // Otomatik onay e-postası (müşteriye)
-    if ($replyTo) {
+    // Otomatik onay e-postası (müşteriye); yalnız armaweld.com adına doğrulanan SMTP ile
+    if ($replyTo && $USE_SMTP) {
       $auto = $yeniMail();
       $auto->addAddress($replyTo, $nameVal);
       $t = $AUTO[$lang] ?? $AUTO['en'];
